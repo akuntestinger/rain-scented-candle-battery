@@ -29,6 +29,8 @@ def validated(text):
         raise ValueError("entry must not be only white space")
     if len(text.split()) > 25:
         raise ValueError("entry must be 25 words or fewer")
+    if text != text.strip():
+        raise ValueError("entry must not have leading or trailing space")
     return text
 
 
